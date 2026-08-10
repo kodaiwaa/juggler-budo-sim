@@ -1,0 +1,13 @@
+{
+  "name": "ジャグラー ぶどう確率シミュレータ",
+  "short_name": "ぶどう電卓",
+  "description": "差枚逆算式のぶどう確率シミュレーター。実戦用の全画面カウンター付き。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0a0f",
+  "theme_color": "#0a0a0f",
+  "icons": [
+    { "src": "icons/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

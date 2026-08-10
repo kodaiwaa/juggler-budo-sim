@@ -15,6 +15,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0a0a0f" id="theme-color-meta">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/app-icon.svg">
 <title>ジャグラー ぶどう確率シミュレータ v2</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -375,6 +377,35 @@
   .ic-a20 { background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAE80lEQVR42n1VWWyUVRT+zr3/P9NZaGem02W6QGhpS1tKWRoolR1blBJ44AUIUQOBROyD0biEROVBTYwxIYTESESCMWCMxiWmipBotKBAIbHQRVsqXbCl25TptLP99x4fZmiVBO99u/fm5J7zbQQAAAEMAHCY0BAgAgDw3ObkPQAQgQADiFpQs4cAiIiZD+/ZEPCojs52Y55fm06tLNZKxWasaGT6/lTC0lZCa2anw3C5HR63sb620uPJfvXtL/4cYyKGlALAk3XzP39399rSdJdJNoH/W0SmlBk27F7ju/bR7mNNywwBSnbgNOlQfU6WAy4DdoMEERFAoEdXSzMpPx0l6Xh2W86ibAOABJDts/k9RmtvVDMSOjksEkI8NBfDMDRTQ31JaVF6V0/QYjkeRTQ847bh7/ssAJAhs3K9ROxxG+uWeiqKMjJsrLUGSZqFgmFZFljlBuyNHxxdXuOLxJWlEbHA4NSP0h0i4DPabofXVBUcOdESLzqUW7V5oauvt2dAkyAwCWFz8v4DDWtf2aVqar715DuWFQZu9w4NTvncZBAPT0ECmOdAvle098e0hZudaf23ursnKjwbm6o9LV0dA9I0lVLvHW8qPvLaV3fa708Gr577RcQSG7OnWi8PZTiFKXFvigEgzysaVzgACEK6DTlOlHmcOas+3nmsb1v9YgD7nlp9sLt57fv7qxYaDduzdnx6+OCRmswsAqjYL6rzRao1t518buodUUSIKppOyPFovCzx443g1oa9W3bNvzr1zAutnb/aj5+51hnTkJWu8XOn2kLjAOB1Is2g4SmWAJw2ZNi5P8hJ1AUxSE7GI3s2RJ8oDjkbd5wNDhWePnXhp6AUIjQRu355LBGBIDCQbidDYDQMAUApTM+kkOYkBtARLWZGv3OVu14cmtxw8dSl74dJSK21YpJSzEpKKSgNAAIAM1sW/5tvQgoo7SyreXkivar5ZGG0bktjLWslpGBmpfQDMUJKmPJBoaTcZqnHJJWlttbndy1YEvrys8Bvt892r4uUH91Yk6mULi8uqKvOY2YhBADTINOkVCEiCJEUOyQ4jdRjK3MTmxqGRgfzrt06fUUtib91o2Uyd/MbDTWuyvlZOw+frl1aoJQGIA0yjAeoOQz43GIoxEWlnudOPO9dlWdfubyXrRV3rpxvHmYh7w5Nbi0ZON+xvmTd9gWVK8+0LE5z5BTabt4dDQe8hiONBsaVBOC0U1GW6B1jn5vCdd7ReW6pQxXDf3zzYUc0QYJ4JkFToaFaf8/d7nBnX6Tn50sOF20o7mvtGgn47Q6H6B9JGACEoEyPNEkNDkad73ztLwoEg5ELVyYAIrDWIMJfI6p/pG1xbltBVn5JY1NVTvMnZ9sZYMEQMjXevGz36weq3VKA5qyIhKD/uBCEkAAW+n1PP77I74JBggRVl/k31ealhh0Ox6bH780obULbJSSRIILWSUsiSmHNWglC39jEmYs9Y9MkJbPm1dULYvEkDwRF4yrTpV/atzQ4OjEZVoxZV3p4McAggASQYae9WxaVBsS5H3qUJkNrJqLzv8eKyxKblnl95mhwRociSFisGAwwQ4hUOhgSgtgmyZlGFaW+snLPmyevR+Ig4oftNE2SYiZKEmwuIZLdpXpkgKA1otZcAs29zXSKQi/dC+lIHDELMQXN/MgEAGySTIMiCZ3U2j9+GyHeGqJTAAAAAABJRU5ErkJggg=="); }
   .ic-a21 { background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAE1ElEQVR42mVVWWyUVRT+zr33/2c6U2a6MC0UMAoGaGURCRQTEx9YHiRRIwQVjTHxQR+MGtFooiHhyfimEgMmJjwqhLgERIypkZAYlQCFgpRNhJautJ1O559/ucvxYaaL8T7d9ct37vm+cwgAAQwQkFawDMdw05u1AwZjdgjAzl0DAEgQOeYNKwt739x+8dzpgaIKkQmTxJqEk9BWSuVSqA1r7QB4vsjlvPqMt2RhUzFIH/6hd0LXgBSDGjLirRfWozzcder2tRE3FSPSDCG1sex4Xr1XKhtfkWM4NoKsonh5q/30wyfb5tft/fI8CQHnAGBre92uDZm2OhSySCkigAAAEjj40Svff9y59v7M3CiUQJ3A6lbse+m+rE/Vz5EANq1uOnM9GK3AWPaBfBptefpgz67XXlxe4Jtfnbz9zrOL1z/cUiq5/pEQgGOAMBIAlaCiUYqYCApApjFHYjLUJitxYP+e9Z3LzEhPe8eKocvHr527/vLWlgZVfGJVy+PtSyNv41DfwHuf914fjMAUJk6K2rcrAGEljDUDPK8Oj63zMd57+OgvF3LfRCWdb84SFy/eqDgK+kJ94Q7e3r1y+8aGT74bApgEEWEWiJM40a7KeeTGmT/+LP/a634/f89GtrEQRMZFZWMcxxaJw/a7ZVg7IwSmWU1gqhQmxgEwTEJ6P50buHprfH5zfs3W9sGRuBywhtBQpDwJas1Lx7WcM2NGYApAOYiNYwAQ5GXq+wcm1m9Zs3xH54mD3+57ddNzu1aNDt41jovDpdf2/Zapz9TVp6oadI55LlAS26oOACJyRLa7+68xNXr2x1uFh+/2/d1dgUgJkU/7jlFobcreule9rTWsmwMURXBc8wN0CImrFyf+uTjRsWrhye7BuQpqTaMx58/EozWcnZO1xHCNEbONg8lJvWnzQx1PrRu/cmXbisLTOzfeGx7zpfY5en1v1/DwqDVx9XHKh0xqplQABBGoxkiXi9LaoimV44GTB84+v7m5r7tLel7EFAblYsyDg0XYKhD7vpTSzTJSCqJGiD0yzQXvt1N9t0/1tbRkD3WNHeoaq9oFgAWisJIktawpTwhZ3YYC4ClSggEQUxRH9SnXsXJx47oHFuQrnT1jGx5d1N9/78FFWR/2/f0XglKQxDUd+SklhZ7VUTpFdV5VWDw+HvUPm/vW5Dc+3dp15GxbU/TkI9HOTrEkPbmiEObSsn841DOlI+VBitnQFrV4k5VkJGDrMDUaacbPRy73dF0ujuPTY0NfHBtKKQQGGYWSQRImsZt+7CkhRNX9CkDH2rWxudZ9t6gkTRRNUy4/rt2U5kUtkAJBwnAuTzDGLvD9xS3zrvaPAUSEpoZmb5iBCCAF4NKV23eGSswMkEmLd59phPSkgq8AY3VigshYDdiEZTaXSZ24VAJiZixb2nbq7MBMQaYlOX5jd8fx0wM9N4sLmlVTvSsGLpUSII4rDIfYQmtIASIw00AR2ZTcua3d88L9R28IQc6xJKLJmLxU/bZ1GS+e0hUzPsHlMqZKXJ5CGFOsyVkCiB3ASCs8tFju2LIkm0199nWvm+4SNNcBKQlBAKFWbacnXPPh7E1rUTH/7SI1RShaNl86a0fLiAxHBu5/Dac6pMA8H/c3y8kI/RNWT5v2X0wugzmsdPAwAAAAAElFTkSuQmCC"); }
   .ic-a22 { background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAAFOElEQVR42n2UW2xc1RWG/3Uuc24zY49nJk7sZBKS1LnRhkugUdJQVEBcGqSqUhEgUfoAEqpU8VRV9KVFAgFviAeQkBBN6A0KIhH0AdoAAsUopgYrJDgOxE4i2+N4PJM5c+7n7LNXH2xzlVhP+2GvT//e0v8RAAJAiqHK5x677xc/3/PmK3+dblEvjKJYpGmSRFHQ84M4EznLXBKRpiqmqTqO1hiqXbl91zOHRj/6fAkAFIUA3HvDmpf/dODZ327f20DNhEkgfN8QUNLw4K2b//nk7bWyRgQwMGDjl9f3vXfSLWhohxSknAjkTJJ5NTLAAECreFWBoVGU8J17Sy0304iImQfXOIpjL3TcSkXVNfTriDOWjIJGTkFhyVGGSHAqkAiWDICyXOY5S+DDU97IOlVbwetaLJUH7r3hpn1bO90uE2QWeO5SuWw3Nm0rmOUo7M3Pzy11XZKxqiqx35N5ahb0UNp/OTIlRUIKQTK2Dhf27ipfP7L+lWPNZi9RVS0Nw6Gac8ePB14fXdINIpnPzofbhwsjG+wjY76hwbLt5mLvnhtrUeT/74y7kohzmcZJO5GdvJyZVjdh3YqLNV2aHGBtEJbDNFhX93deVTUsmY0viELNDdwfNKje2Hhx5hyzq/EqCBIZCvfff3DHHQ+fvdgZ7u+2R492m+888ugf5JbbmnNzN24K3DNvfHbqk0MvPTER/nBmcvLXP1ELnaNPPzsDYCVRJmSQoFqtTXcGJl8/HnS8jdcd7J45v6NePHHa6376mmUP+f5mPjFeNvhf//G96FVzzTUvHst29o6VHFVkUJZBQiBLZKZYU+89f/rvD40MGe2PX505/a7mrD3x2hPn337myvXVk/8+PPn5RVWR7//jobmxQ3s2Fec/+PO5hVS3yyxWQTJHHOcaif+OnzXXDvZtPDB5/IWZS0EaN8fPXLh634GeuuXk8cMdz03j1hfzi/tvPnihjYnx0VRqaRyF6erTQBBJGsxO2DpY3fm3Qx9G85+RgssXTulKMjZVS8++n0Yt4SnTU0uWrrxz+lozfbsdctJrq8JT9NVERFDAwWKLGBV78Lb9CoM9L2nOumAeLmu37FkKkzSPUr/tOZa1Y1DsblxKhVha6MZe3FdcTUQEIdHqCljlhemXq8bxVmjYKidxqpglv3l4OjS8mLww75DqxtKbeXw2kAAFflZSZNEmdbk7fRYNWLx+sLiY1xYDZbarqrqxecPAFZVkQazVjZIfW1D1DXXbMWRbG+74eXOxZZX6922riNi9nBARgRkb+mmdzbf+bFPVAWmOZRfz3BvoN6t6L69U+4f2qOxfujCR+zLsul3uLxiq716Ou1G5Onj4rXOakq2AGlXl2o36WxOJqQM5CNB0qCoKGiplxbZNkeeen/ghogRgZDlyQFfgp2isK/xoxNKW9WAVncaWevjxTJgSmAFAYFkc57sSCL/jIgCskCIJlb5SpV7XJAPAQisI27kG1olJRSwgv1yiVRWt1BIMBqARioZ0Y+zesX5u0VWXDRmn3KgXfnf3Llv43SBj0MougRj4BgkqwdJRNumqhvHIb66z9ezFN6Y0AFIyER0dC4vVzs5tFcmZF2VxgiyDkJASuWSRgwhEJHM2DfSVqOjo+66ue5w/9dKncfa9XqavifXrw1j5xm/c/PLEAAFDJZCqhhkSwZmElAyAv7UHKAoZKhyN0wy+QCa/6hqB+a6btv7+4V+NjX4w2+EwEX6UiDTOEj/2/J4bSmaAwGw7+kDFrjj6T/fvzoT1x6eOfNHB/wGVM8mLVmZcuAAAAABJRU5ErkJggg=="); }
+
+  /* ===== 全画面カウンター（PWA・実戦用） ===== */
+  #yakucount-fullscreen-btn { margin-left: auto; background: #1e1e2a; border: 1px solid #333; border-radius: 8px; color: #f0c040; font-size: 0.78rem; padding: 5px 10px; }
+  body.light #yakucount-fullscreen-btn { background: #f0f0ec; border-color: #ddd; }
+  #counter-fullscreen { position: fixed; inset: 0; z-index: 9998; background: #0a0a0f; color: #f0f0f0; display: flex; flex-direction: column; padding: max(12px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom)); }
+  body.light #counter-fullscreen { background: #f4f4f0; color: #1a1a1a; }
+  .cf-topbar { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+  .cf-totalg { display: flex; align-items: center; gap: 8px; }
+  .cf-totalg .cf-label { font-size: 0.85rem; color: #aaa; white-space: nowrap; }
+  #cf-totalg-input { flex: 1; font-size: 1.1rem; padding: 8px; background: #1e1e2a; border: 1px solid #333; border-radius: 8px; color: #f0f0f0; min-width: 0; }
+  body.light #cf-totalg-input { background: #fff; border-color: #ccc; color: #1a1a1a; }
+  #cf-totalg-plus { padding: 8px 14px; border-radius: 8px; border: 1px solid #333; background: #1e1e2a; color: #f0c040; font-weight: 700; white-space: nowrap; }
+  body.light #cf-totalg-plus { background: #f0f0ec; border-color: #ddd; }
+  .cf-judge { font-size: 0.88rem; color: #f0c040; text-align: center; min-height: 1.4em; }
+  .cf-main-btn { flex: 1; margin: 8px 0; border-radius: 20px; border: 2px solid #f0c040; background: linear-gradient(180deg, #1e1e2a, #12121a); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 38vh; }
+  body.light .cf-main-btn { background: linear-gradient(180deg, #fff, #f8f8f4); }
+  .cf-main-label { font-size: 1.3rem; color: #ddd; }
+  body.light .cf-main-label { color: #444; }
+  .cf-main-count { font-size: 4rem; font-weight: 800; color: #f0c040; line-height: 1; }
+  .cf-sub-row { display: flex; gap: 8px; margin-bottom: 8px; }
+  .cf-sub-btn { flex: 1; padding: 12px 4px; border-radius: 12px; border: 1px solid #333; background: #1e1e2a; color: #ddd; display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; }
+  body.light .cf-sub-btn { background: #f0f0ec; border-color: #ddd; color: #444; }
+  .cf-sub-btn span:last-child { font-size: 1.25rem; font-weight: 700; color: #f0f0f0; }
+  body.light .cf-sub-btn span:last-child { color: #1a1a1a; }
+  .cf-wakelock-warn { font-size: 0.72rem; color: #e67e22; text-align: center; margin-bottom: 6px; }
+  .cf-bottom-row { display: flex; gap: 8px; }
+  .cf-undo-btn, .cf-close-btn { flex: 1; padding: 12px; border-radius: 10px; border: 1px solid #333; background: #1e1e2a; color: #ddd; font-size: 0.92rem; }
+  body.light .cf-undo-btn, body.light .cf-close-btn { background: #f0f0ec; border-color: #ddd; color: #444; }
+  .cf-close-btn { color: #e67e22; }
 </style>
 </head>
 <body>
@@ -499,6 +530,7 @@
           <button class="ymode-btn" data-mode="budo">ぶどうのみ</button>
           <button class="ymode-btn" data-mode="full">全部数える</button>
         </div>
+        <button id="yakucount-fullscreen-btn" type="button">⛶ 全画面カウンター</button>
       </div>
 
       <!-- カウンターエリア（モードによって表示切替） -->
@@ -1476,6 +1508,7 @@ function renderMachineSpec(params, targetId) {
 (function() {
   const counts = { budo: 0, cherry: 0, 'solo-big': 0, 'solo-reg': 0, cbig: 0, creg: 0 };
   window._yakuCounts = counts;
+  window._yakuUpdateDisplay = updateDisplay; // shared with the fullscreen counter below
   const valIds = { budo: 'budo-count-val', cherry: 'cherry-count-val', 'solo-big': 'solo-big-count-val', 'solo-reg': 'solo-reg-count-val', cbig: 'cbig-count-val', creg: 'creg-count-val' };
 
   function updateDisplay(key) {
@@ -1551,6 +1584,130 @@ function renderMachineSpec(params, targetId) {
     }
   }
 })();
+
+// ===== 全画面カウンター（実戦用・PWA）=====
+// 上の子役カウンターIIFEが公開した window._yakuCounts / window._yakuUpdateDisplay を
+// そのまま使う。新しい計算ロジックは持たず、「大きなボタン＋常時点灯」だけを足す。
+// #counter-fullscreen 自体はbody末尾（このscriptタグより後）にあるため、
+// パース時点ではまだ存在しない。DOMContentLoadedまで待ってから初期化する。
+document.addEventListener('DOMContentLoaded', function() {
+  const overlay = document.getElementById('counter-fullscreen');
+  if (!overlay) return;
+  const counts = window._yakuCounts;
+  const updateDisplay = window._yakuUpdateDisplay;
+
+  const totalGInput = document.getElementById('cf-totalg-input');
+  const judgeEl = document.getElementById('cf-judge');
+  const wakelockWarn = document.getElementById('cf-wakelock-warn');
+  const mainTotalGInput = document.getElementById('inp-p'); // 単体モードの「総G数」欄と同期
+  let wakeLock = null;
+  let undoStack = [];
+
+  const displayIds = {
+    budo: 'cf-budo-count',
+    cherry: 'cf-cherry-count',
+    'solo-big': 'cf-solo-big-count',
+    'solo-reg': 'cf-solo-reg-count'
+  };
+
+  function syncCounts() {
+    Object.entries(displayIds).forEach(([key, id]) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = counts[key];
+    });
+    updateJudge();
+  }
+
+  function bump(key) {
+    counts[key]++;
+    updateDisplay(key);
+    undoStack.push(key);
+    syncCounts();
+  }
+
+  function undo() {
+    const key = undoStack.pop();
+    if (!key) return;
+    counts[key] = Math.max(0, counts[key] - 1);
+    updateDisplay(key);
+    syncCounts();
+  }
+
+  function getTotalG() {
+    const v = parseInt(totalGInput.value, 10);
+    return isNaN(v) || v < 0 ? 0 : v;
+  }
+
+  function setTotalG(v) {
+    totalGInput.value = v;
+    if (mainTotalGInput) mainTotalGInput.value = v;
+    updateJudge();
+  }
+
+  function updateJudge() {
+    const totalG = getTotalG();
+    const budoCount = counts.budo;
+    const theory = (typeof currentPreset !== 'undefined' && currentPreset && currentPreset.theory) ? currentPreset.theory.budo : null;
+    if (!theory || totalG <= 0 || budoCount <= 0) {
+      judgeEl.textContent = '総G数とぶどうを入力してください';
+      return;
+    }
+    const denom = totalG / budoCount;
+    let bestIdx = 0, bestDiff = Infinity;
+    theory.forEach((d, i) => {
+      const diff = Math.abs(d - denom);
+      if (diff < bestDiff) { bestDiff = diff; bestIdx = i; }
+    });
+    judgeEl.textContent = `ぶどう 1/${denom.toFixed(2)}　設定${bestIdx + 1}相当（参考）`;
+  }
+
+  totalGInput.addEventListener('input', () => setTotalG(getTotalG()));
+  document.getElementById('cf-totalg-plus').addEventListener('click', () => setTotalG(getTotalG() + 100));
+  document.getElementById('cf-budo-btn').addEventListener('click', () => bump('budo'));
+  document.getElementById('cf-cherry-btn').addEventListener('click', () => bump('cherry'));
+  document.getElementById('cf-solo-big-btn').addEventListener('click', () => bump('solo-big'));
+  document.getElementById('cf-solo-reg-btn').addEventListener('click', () => bump('solo-reg'));
+  document.getElementById('cf-undo-btn').addEventListener('click', undo);
+  document.getElementById('cf-close-btn').addEventListener('click', closeFullscreen);
+
+  async function acquireWakeLock() {
+    if (!('wakeLock' in navigator)) { wakelockWarn.style.display = 'block'; return; }
+    try {
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakelockWarn.style.display = 'none';
+      wakeLock.addEventListener('release', () => { wakeLock = null; });
+    } catch (e) {
+      wakelockWarn.style.display = 'block';
+    }
+  }
+
+  function releaseWakeLock() {
+    if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+  }
+
+  // タブを離れて戻るとWake Lockは自動的に切れるため再取得する
+  document.addEventListener('visibilitychange', () => {
+    if (overlay.style.display !== 'none' && document.visibilityState === 'visible' && !wakeLock) {
+      acquireWakeLock();
+    }
+  });
+
+  function openFullscreen() {
+    if (mainTotalGInput && mainTotalGInput.value) totalGInput.value = mainTotalGInput.value;
+    undoStack = [];
+    syncCounts();
+    overlay.style.display = 'flex';
+    acquireWakeLock();
+  }
+
+  function closeFullscreen() {
+    overlay.style.display = 'none';
+    releaseWakeLock();
+  }
+
+  const openBtn = document.getElementById('yakucount-fullscreen-btn');
+  if (openBtn) openBtn.addEventListener('click', openFullscreen);
+});
 
 document.querySelectorAll('.mode-tab[data-mode]').forEach(btn => {
   btn.addEventListener('click', () => switchMode(btn.dataset.mode));
@@ -2548,12 +2705,45 @@ function toggleTheme() {
     if (meta) meta.content = '#0a0a0f';
   }
 }
+
+// PWA化：ホーム画面から1タップで起動できるようにする
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
 </script>
 
 <div class="container" style="padding-top:0;padding-bottom:60px;">
   <p style="font-size:0.72rem;color:#444;line-height:1.7;border-top:1px solid #1e1e2a;padding-top:16px;margin-top:8px;">
     ※ ぶどう確率は、総回転数・BIG/REG回数・差枚から逆算した参考値です。<br><br>【免責事項】本ツールは個人的な参考用途のシミュレーターです。表示される設定推定・ぶどう確率・期待値はすべて統計的な目安であり、実際の設定・収支・勝敗を保証するものではありません。スロット機器の仕様・設定は各メーカーの公式情報を参照してください。本ツールの使用による損害・損失について一切の責任を負いません。
   </p>
+</div>
+
+<!-- 全画面カウンター（実戦用・PWA） -->
+<div id="counter-fullscreen" style="display:none;">
+  <div class="cf-topbar">
+    <div class="cf-totalg">
+      <span class="cf-label">総G</span>
+      <input type="number" inputmode="numeric" id="cf-totalg-input" min="0" placeholder="0">
+      <button id="cf-totalg-plus" type="button">+100</button>
+    </div>
+    <div class="cf-judge" id="cf-judge">総G数とぶどうを入力してください</div>
+  </div>
+  <button class="cf-main-btn" id="cf-budo-btn" type="button">
+    <span class="cf-main-label">ぶどう</span>
+    <span class="cf-main-count" id="cf-budo-count">0</span>
+  </button>
+  <div class="cf-sub-row">
+    <button class="cf-sub-btn" id="cf-cherry-btn" type="button"><span>チェリー</span><span id="cf-cherry-count">0</span></button>
+    <button class="cf-sub-btn" id="cf-solo-big-btn" type="button"><span>単独B</span><span id="cf-solo-big-count">0</span></button>
+    <button class="cf-sub-btn" id="cf-solo-reg-btn" type="button"><span>単独R</span><span id="cf-solo-reg-count">0</span></button>
+  </div>
+  <div class="cf-wakelock-warn" id="cf-wakelock-warn" style="display:none;">⚠️ 設定 &gt; 画面表示と明るさ &gt; 自動ロック を「なし」にしてください（この端末では自動消灯を防止できませんでした）</div>
+  <div class="cf-bottom-row">
+    <button class="cf-undo-btn" id="cf-undo-btn" type="button">1つ戻す</button>
+    <button class="cf-close-btn" id="cf-close-btn" type="button">閉じる</button>
+  </div>
 </div>
 </body>
 </html>
