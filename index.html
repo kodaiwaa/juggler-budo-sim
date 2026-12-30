@@ -473,6 +473,7 @@
     </div>
 
     <div class="custom-params" id="custom-params">
+      <p style="margin:0 0 8px;font-size:0.78rem;color:#b7600a;">⚠️ この欄の入力は計算に反映されません（ぶどう確率は固定の式で計算します）</p>
       <div class="grid2">
         <div><label>BIG獲得枚数</label><input type="number" inputmode="numeric" id="p-big" value="240" step="1"></div>
         <div><label>REG獲得枚数</label><input type="number" inputmode="numeric" id="p-reg" value="96" step="1"></div>
@@ -1151,8 +1152,8 @@ function settingScores(P, BIG, REG, budoProb, theory, cBIG, cREG) {
       const soloBIG = Math.max(0, BIG - (cBIG ?? 0));
       const soloREG = Math.max(0, REG - (cREG ?? 0));
 
-      logL += logPoisson(soloBIG, lambdaSoloBIG);
-      logL += logPoisson(soloREG, lambdaSoloREG);
+      logL += cBIG === null ? logPoisson(BIG, P / theory.big[i]) : logPoisson(soloBIG, lambdaSoloBIG);
+      logL += cREG === null ? logPoisson(REG, P / theory.reg[i]) : logPoisson(soloREG, lambdaSoloREG);
       if (cBIG !== null) logL += logPoisson(cBIG, lambdaCBIG);
       if (cREG !== null) logL += logPoisson(cREG, lambdaCREG);
     }
@@ -1264,16 +1265,16 @@ function calculate() {
 
   const params = getParams();
   const r = calcBudo(P, BIG, REG, D, params);
+  const budoActual = (window._yakuCounts && window._yakuCounts.budo) || 0;
+  const useActual = budoActual > 0;
 
-  if (r.invalid) {
+  if (r.invalid && !useActual) {
     const mode = r.cherryMode === 'on' ? 'Cherry On' : 'Cherry Off';
     alert(`${mode}式では計算できないデータです。\n差枚が大幅マイナスの場合、${mode}式は適用できません。\nCherry Onに切り替えて再度お試しください。`);
     return;
   }
 
   // 実測ぶどうカウントがあれば優先
-  const budoActual = (window._yakuCounts && window._yakuCounts.budo) || 0;
-  const useActual = budoActual > 0;
   if (useActual) {
     r.budoCnt  = budoActual;
     r.budoProb = P / budoActual;
@@ -1361,27 +1362,39 @@ function calculate() {
 
   // 内訳
   const isCherryFormula = r.cherryMode === 'off' || r.cherryMode === 'on';
-  document.getElementById('s1').textContent = r.used.toFixed(0) + '枚';
-  document.getElementById('s2').textContent = isCherryFormula ? (r.aBig >= 0 ? '+' : '') + r.aBig.toFixed(0) + '枚' : fmt(r.aBig, 0) + '枚';
-  document.getElementById('s3').textContent = isCherryFormula ? (r.aReg >= 0 ? '+' : '') + r.aReg.toFixed(0) + '枚' : fmt(r.aReg, 0) + '枚';
-  document.getElementById('s4').textContent = isCherryFormula ? '—（Cherry式では省略）' : fmt(r.aRep, 1) + '枚';
-  document.getElementById('s5').textContent = isCherryFormula ? '—（Cherry式では省略）' : fmt(r.aChe, 1) + '枚';
-  document.getElementById('s6').textContent = isCherryFormula ? '—' : fmt(r.aD, 1) + '枚';
-  document.getElementById('s7').textContent = r.budoMed.toFixed(1) + '枚';
+  if (r.invalid) {
+    ['s1','s2','s3','s4','s5','s6','s7'].forEach(id => {
+      const el = document.getElementById(id);
+      el.textContent = '—';
+      el.className = 'step-val';
+    });
+  } else {
+    document.getElementById('s1').textContent = r.used.toFixed(0) + '枚';
+    document.getElementById('s1').className = 'step-val neg';
+    document.getElementById('s2').textContent = isCherryFormula ? (r.aBig >= 0 ? '+' : '') + r.aBig.toFixed(0) + '枚' : fmt(r.aBig, 0) + '枚';
+    document.getElementById('s3').textContent = isCherryFormula ? (r.aReg >= 0 ? '+' : '') + r.aReg.toFixed(0) + '枚' : fmt(r.aReg, 0) + '枚';
+    document.getElementById('s4').textContent = isCherryFormula ? '—（Cherry式では省略）' : fmt(r.aRep, 1) + '枚';
+    document.getElementById('s5').textContent = isCherryFormula ? '—（Cherry式では省略）' : fmt(r.aChe, 1) + '枚';
+    document.getElementById('s6').textContent = isCherryFormula ? '—' : fmt(r.aD, 1) + '枚';
+    document.getElementById('s7').textContent = r.budoMed.toFixed(1) + '枚';
+    document.getElementById('s7').className = 'step-val pos';
+  }
   const cherryLabel = r.cherryMode === 'on' ? ' [Cherry On]' : r.cherryMode === 'off' ? ' [Cherry Off]' : '';
   document.getElementById('s8').textContent = r.budoCnt.toFixed(1) + '回 → 1/' + r.budoProb.toFixed(2) + cherryLabel;
 
-  ['s2','s3'].forEach(id => {
-    const el = document.getElementById(id);
-    el.className = 'step-val ' + (parseFloat(el.textContent) >= 0 ? 'pos' : 'neg');
-  });
-  if (!isCherryFormula) {
-    ['s4','s5'].forEach(id => {
+  if (!r.invalid) {
+    ['s2','s3'].forEach(id => {
       const el = document.getElementById(id);
-      el.className = 'step-val ' + (+el.textContent >= 0 ? 'pos' : 'neg');
+      el.className = 'step-val ' + (parseFloat(el.textContent) >= 0 ? 'pos' : 'neg');
     });
-  } else {
-    ['s4','s5','s6'].forEach(id => { document.getElementById(id).className = 'step-val'; });
+    if (!isCherryFormula) {
+      ['s4','s5'].forEach(id => {
+        const el = document.getElementById(id);
+        el.className = 'step-val ' + (+el.textContent >= 0 ? 'pos' : 'neg');
+      });
+    } else {
+      ['s4','s5','s6'].forEach(id => { document.getElementById(id).className = 'step-val'; });
+    }
   }
 
   // スペックテーブル描画
@@ -1988,7 +2001,7 @@ function saveIslandRecord() {
   showToast('💾 保存しました');
 }
 
-function historyItemHTML(r, i) {
+function historyItemHTML(r, i, type = 'island') {
   const typeBadge = r.type === 'compare'
     ? '<span style="display:inline-block;background:#1a0a20;border:1px solid #9a4aff;color:#9a4aff;font-size:0.7rem;font-weight:700;padding:1px 7px;border-radius:10px;margin-left:6px;">⚖️ 列比較</span>'
     : '<span style="display:inline-block;background:#0a1a20;border:1px solid #4a9eff;font-size:0.7rem;font-weight:700;padding:1px 7px;border-radius:10px;margin-left:6px;color:#4a9eff;">🏝 島</span>';
@@ -1999,7 +2012,7 @@ function historyItemHTML(r, i) {
     ? `ぶどう A:1/${r.avgBudoA} / B:1/${r.avgBudoB} | ${r.winnerText} | ${r.machineCount}台`
     : `合算ぶどう 1/${r.avgBudo} | ${r.verdictText} | ${r.machineCount}台 ${r.memo ? '| '+r.memo : ''}`;
   return `
-    <div class="history-item" onclick="loadHistoryItem(${i})">
+    <div class="history-item" onclick="loadHistoryItem(${i}, '${type}')">
       <div class="history-date">${r.date} ${r.time||''} — ${r.presetName||r.preset}${typeBadge}</div>
       <div class="history-title">${title}</div>
       <div class="history-summary">${summary}</div>
@@ -2015,8 +2028,8 @@ function renderHistory() {
     : '<div class="history-empty">保存された記録はありません</div>';
 }
 
-function loadHistoryItem(idx) {
-  const history = loadHistory(STORAGE_KEY_ISLAND);
+function loadHistoryItem(idx, type = 'island') {
+  const history = loadHistory(type === 'compare' ? STORAGE_KEY_COMPARE : STORAGE_KEY_ISLAND);
   const r = history[idx];
   if (!r) return;
 
@@ -2519,7 +2532,7 @@ function renderCmpHistory() {
   const el = document.getElementById('cmp-history-list');
   if (!el) return;
   el.innerHTML = history.length
-    ? history.map((r, i) => historyItemHTML(r, i)).join('')
+    ? history.map((r, i) => historyItemHTML(r, i, 'compare')).join('')
     : '<div class="history-empty">保存された記録はありません</div>';
 }
 

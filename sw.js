@@ -1,6 +1,6 @@
 // Bump this on every deploy that changes cached files, so stale HTML/JS
 // never gets served after an update (the #1 way service workers go wrong).
-const CACHE_NAME = "juggler-budo-sim-v1";
+const CACHE_NAME = "juggler-budo-sim-v2";
 const CACHE_URLS = ["./", "./index.html", "./manifest.json", "./icons/app-icon.svg"];
 
 self.addEventListener("install", (event) => {
